@@ -1,0 +1,17 @@
+# editor / OS
+*~
+*.bak
+*.swp
+.DS_Store
+
+# python
+__pycache__/
+*.py[cod]
+
+# local workspace / tooling
+.tmp/
+.opencode/
+
+# explicitly track firmware binaries
+!firmware/*.bin
+!firmware/*.dat

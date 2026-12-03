@@ -1,0 +1,20 @@
+[Unit]
+Description=Realtek RTL8852BD Bluetooth/Wi-Fi Coexistence Link Reporter
+Documentation=https://github.com/Shuvam-Banerji-Seal/rtl8852bd-bt-dkms
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/rtl8852bd-coexd
+Restart=on-failure
+RestartSec=3
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
